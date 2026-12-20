@@ -29,7 +29,8 @@ header{display:flex;align-items:flex-start;justify-content:space-between;gap:10p
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0}
 .stage{position:relative;width:min(90vw,336px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 34%,#3A2C2A 0%,#1E1A1C 62%,#151315 100%);
+  background-image:url(becky-portrait.png),radial-gradient(circle at 50% 34%,#3A2C2A 0%,#1E1A1C 62%,#151315 100%);
+  background-size:100% 100%,cover;background-position:center;background-repeat:no-repeat;
   box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06),
     inset 0 -30px 60px rgba(0,0,0,.35);transition:box-shadow .6s ease, transform .6s ease}
 .stage::before{content:'';position:absolute;inset:-2px;border-radius:50%;padding:1px;
