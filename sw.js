@@ -1,6 +1,6 @@
 /* بيكي — أوفلاين */
-var CACHE = 'becky-v5';
-var FILES = ['./', './index.html', './app.js', './engine.js', './engine.css', './i18n.js', './stt.js', './character.js', './becky-portrait.png', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+var CACHE = 'becky-v6';
+var FILES = ['./', './index.html', './app.js', './engine.js', './engine.css', './i18n.js', './stt.js', './character.js', './becky-portrait.jpg', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); }));
