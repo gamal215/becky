@@ -70,6 +70,22 @@ export default {
       } catch (e) { /* لو الربط مش متاح، كمّل */ }
     }
 
+    // توليد صورة (FLUX) — للحاجات البصرية
+    const url = new URL(request.url);
+    if (url.pathname === '/img') {
+      let ib;
+      try { ib = await request.json(); } catch (e) { return json({ error: 'bad-json' }, 400); }
+      const prompt = String(ib.prompt || '').slice(0, 900);
+      if (!prompt) return json({ error: 'empty' }, 400);
+      const steps = Math.min(8, Math.max(1, Number(ib.steps) || 6));
+      try {
+        const out = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt, steps });
+        return json({ image: out.image, seed: ib.seed || null });
+      } catch (e) {
+        return json({ error: 'img-failed', detail: String(e && e.message || e).slice(0, 200) }, 502);
+      }
+    }
+
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: 'bad-json' }, 400); }
 
