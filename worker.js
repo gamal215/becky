@@ -1,5 +1,9 @@
 // بيكي — خدمة الردود (Workers AI مجانًا) مع ستريمنج
 // © جمال أيمن
+const TOKEN = 'bk_db76771e2b5f93a8c6614477';
+const ALLOWED_ORIGINS = ['https://gamal215.github.io'];
+const MAX_Q = 600;
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'Content-Type,X-B',
@@ -48,15 +52,33 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (request.method !== 'POST') return new Response('becky-brain ok', { headers: CORS });
 
+    // القفل: لازم الطلب ييجي من موقعنا أو معاه التوكن
+    const origin = request.headers.get('Origin') || '';
+    const referer = request.headers.get('Referer') || '';
+    const tok = request.headers.get('X-B') || '';
+    const okOrigin = ALLOWED_ORIGINS.some((o) => origin === o || referer.startsWith(o + '/'));
+    if (!okOrigin && tok !== TOKEN) {
+      return json({ error: 'forbidden' }, 403);
+    }
+
+    // حد أقصى للطلبات لكل IP في الساعة (Rate Limiting binding)
+    if (env.RATE) {
+      try {
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const { success } = await env.RATE.limit({ key: ip });
+        if (!success) return json({ error: 'too-many' }, 429);
+      } catch (e) { /* لو الربط مش متاح، كمّل */ }
+    }
+
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: 'bad-json' }, 400); }
 
-    const q = String(body.q || '').slice(0, 2000).trim();
+    const q = String(body.q || '').slice(0, MAX_Q).trim();
     if (!q) return json({ error: 'empty' }, 400);
 
-    const hist = Array.isArray(body.h) ? body.h.slice(-12).map((m) => ({
+    const hist = Array.isArray(body.h) ? body.h.slice(-8).map((m) => ({
       role: m && m.role === 'assistant' ? 'assistant' : 'user',
-      content: String((m && m.text) || '').slice(0, 1000)
+      content: String((m && m.text) || '').slice(0, 400)
     })) : [];
 
     const messages = [{ role: 'system', content: PERSONA }, ...EXAMPLES, ...hist, { role: 'user', content: q }];
