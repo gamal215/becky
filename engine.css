@@ -1,0 +1,15 @@
+/* حركة الحياة — تخص المحرك، مالهاش علاقة بأي واجهة */
+.char-live [data-part="bust"]{transform-origin:170px 340px;animation:ch-breathe 5.4s ease-in-out infinite}
+.char-live [data-part="head"]{transform-origin:170px 250px;animation:ch-sway 8.2s ease-in-out infinite}
+.char-live [data-part="lid"]{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);transition:transform .09s ease-in}
+.char-live [data-part="lid"].blinking{transform:scaleY(1.02)}
+.char-live [data-part="strand"]{transform-box:fill-box;transform-origin:center top;animation:ch-float 7.2s ease-in-out infinite}
+.char-live [data-part="strand"]:nth-of-type(2){animation-duration:9s}
+.is-speaking [data-part="head"]{animation-duration:6s}
+.is-listening [data-part="bust"]{animation-duration:4.4s}
+@keyframes ch-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(2.4px) scale(1.007)}}
+@keyframes ch-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes ch-float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1.2px,-1px) rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){
+  .char-live [data-part="bust"],.char-live [data-part="head"],.char-live [data-part="strand"]{animation:none}
+}

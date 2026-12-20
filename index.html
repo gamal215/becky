@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#121114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>بيكي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="engine.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#121114;color:#F3F2EE;
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;overflow:hidden}
+#call{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:52px}
+.who{display:flex;flex-direction:column;gap:4px}
+.name{font-size:20px;font-weight:700;letter-spacing:.2px}
+.status{font-size:13px;color:#9A9C90;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#D3FD37;box-shadow:0 0 8px #D3FD37}
+.dot.off{background:#686C5A;box-shadow:none}
+.timer{font-size:13px;color:#686C5A;font-variant-numeric:tabular-nums;padding-top:4px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0}
+.stage{position:relative;width:min(90vw,336px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 34%,#3A2C2A 0%,#1E1A1C 62%,#151315 100%);
+  box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);transition:box-shadow .5s}
+.stage svg{width:100%;height:100%;display:block}
+.is-speaking .stage{box-shadow:0 18px 60px rgba(211,253,55,.10), inset 0 0 0 1px rgba(211,253,55,.16)}
+.is-listening .stage{box-shadow:0 18px 60px rgba(211,253,55,.14), inset 0 0 0 1px rgba(211,253,55,.22)}
+#wave{width:min(76vw,290px);height:34px;display:block;opacity:.9}
+.line{min-height:38px;max-height:76px;overflow:hidden;font-size:14px;line-height:1.5;color:#C9C7BE;
+  text-align:center;padding:0 6px;transition:opacity .25s}
+.line.queued{color:#D3FD37}
+footer{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dock{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.big{width:74px;height:74px;border-radius:50%;border:0;background:#D3FD37;color:#121114;
+  display:grid;place-items:center;transition:transform .12s,box-shadow .3s;box-shadow:0 8px 24px rgba(211,253,55,.18)}
+.big:active{transform:scale(.94)}
+.big.rec{background:#F3F2EE;box-shadow:0 0 0 12px rgba(211,253,55,.14)}
+.big svg{width:30px;height:30px}
+.big #stopIcon{display:none}
+.big.rec #stopIcon{display:block}
+.big.rec #micIcon{display:none}
+.mini{width:46px;height:46px;border-radius:50%;border:1px solid #2E2D2C;background:#1F2220;color:#C9C7BE;
+  display:grid;place-items:center;font-size:18px}
+.mini svg{width:20px;height:20px}
+.pending{font-size:11.5px;color:#D3FD37;opacity:.9}
+.copy{font-size:10.5px;color:#4E5148;letter-spacing:.3px}
+#typebar{position:fixed;inset-inline:0;bottom:0;display:flex;gap:8px;
+  padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);
+  background:#17181A;border-top:1px solid #2E2D2C;transform:translateY(110%);transition:transform .22s ease;z-index:5}
+#typebar.open{transform:translateY(0)}
+#typeInput{flex:1;background:#1F2220;border:1px solid #2E2D2C;border-radius:14px;color:#F3F2EE;
+  padding:11px 14px;font-size:15px;font-family:inherit;outline:none}
+#sendBtn{background:#D3FD37;color:#121114;border:0;border-radius:14px;padding:0 18px;font-size:15px;font-weight:700;font-family:inherit}
+#toast{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);text-align:center;
+  font-size:12.5px;color:#121114;pointer-events:none;opacity:0;transition:opacity .3s;z-index:6}
+#toast span{background:#D3FD37;padding:6px 12px;border-radius:999px;display:inline-block}
+#toast.show{opacity:1}
+.sheet{position:fixed;inset:0;background:rgba(10,9,11,.82);display:flex;align-items:flex-end;
+  justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .card{width:100%;max-width:420px;background:#1B1C1E;border:1px solid #2E2D2C;
+  border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.sheet h2{font-size:16px;margin:0 0 6px}
+.sheet p{font-size:13px;color:#9A9C90;line-height:1.6;margin:0 0 14px}
+.sheet .row{display:flex;gap:8px}
+.sheet button{flex:1;border-radius:14px;padding:12px;font-size:14px;font-family:inherit;border:1px solid #2E2D2C;
+  background:#1F2220;color:#F3F2EE}
+.sheet button.primary{background:#D3FD37;color:#121114;border-color:#D3FD37;font-weight:700}
+.sheet .bar{height:4px;background:#2E2D2C;border-radius:99px;overflow:hidden;margin:0 0 14px}
+.sheet .bar i{display:block;height:100%;width:0;background:#D3FD37;transition:width .3s}
+</style>
+</head>
+<body>
+<div id="call">
+  <header>
+    <div class="who">
+      <div class="name" id="charName">بيكي</div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status">مستنية كلمة منك</span></div>
+    </div>
+    <div class="timer" id="timer">00:00</div>
+  </header>
+
+  <main>
+    <div class="stage" id="stage"></div>
+    <canvas id="wave" width="600" height="68"></canvas>
+    <div class="line" id="line"></div>
+  </main>
+
+  <footer>
+    <div class="pending" id="pending" hidden><span id="pcount">0</span> <span id="plabel">رسايل مستنية النت</span></div>
+    <div class="dock">
+      <button class="mini" id="kbBtn" aria-label="اكتب">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      </button>
+      <button class="big" id="talkBtn" aria-label="اتكلم">
+        <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></svg>
+        <svg id="stopIcon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor"/></svg>
+      </button>
+      <button class="mini" id="muteBtn" aria-label="الصوت">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5h3.5L13 5v14L7.5 14.5H4z"/><path id="waveArc" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </button>
+    </div>
+    <div class="copy">© جمال أيمن</div>
+  </footer>
+
+  <div id="typebar">
+    <input id="typeInput" placeholder="اكتب اللي في دماغك…" autocomplete="off">
+    <button id="sendBtn">إرسال</button>
+  </div>
+  <div id="toast"><span id="toastText"></span></div>
+
+  <div class="sheet" id="packSheet">
+    <div class="card">
+      <h2 id="packTitle">عايزة أسمعك من غير نت</h2>
+      <p id="packBody">حزمة السمع بتتنزل مرة واحدة وتفضل محفوظة على تليفونك.</p>
+      <div class="bar"><i id="packBar"></i></div>
+      <div class="row">
+        <button class="primary" id="packGo">نزّل الحزمة</button>
+        <button id="packBrowser">استخدم سمع المتصفح</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="i18n.js"></script>
+<script src="stt.js"></script>
+<script src="character.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
