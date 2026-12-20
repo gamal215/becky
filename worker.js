@@ -38,7 +38,7 @@ export default {
     const model = body.deep ? DEEP : FAST;
 
     // ستريمنج: كل قطعة بتوصل فورًا للتطبيق
-    if (body.stream !== false) {
+    if (body.stream === true) {
       const started = Date.now();
       try {
         const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7, stream: true });
