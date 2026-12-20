@@ -37,9 +37,8 @@ const EXAMPLES = [
 ];
 
 const CANDIDATES = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
   '@cf/meta/llama-4-scout-17b-16e-instruct',
-  '@cf/google/gemma-3-12b-it',
-  '@cf/qwen/qwen2.5-7b-instruct',
   '@cf/meta/llama-3.1-8b-instruct-fast'
 ];
 const DEEP = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
