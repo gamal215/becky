@@ -4,7 +4,7 @@
   'use strict';
 
   var BRAIN_URL = 'https://becky-ai.becky-assistant.workers.dev/';
-  var BRAIN_TOKEN = '';     /* مفتاح قصير بيننا وبين الخدمة */
+  var BRAIN_TOKEN = 'bk_db76771e2b5f93a8c6614477';  /* مفتاح قصير بيننا وبين الخدمة */
   var MODEL = 'onnx-community/whisper-tiny';
   var PACK_MB = 43;
 
