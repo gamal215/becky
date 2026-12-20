@@ -404,9 +404,7 @@
   el.input.placeholder = S.typeHere;
   el.send.textContent = S.send;
 
-  setTimeout(function () {
-    if ('speechSynthesis' in window && !engine.hasVoice()) toast(S.noArabicVoice);
-  }, 1500);
+  /* مفيش بانر صوت قبل ما يجرّب — الرسالة بتظهر جوه شاشة الأصوات بس */
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

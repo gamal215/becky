@@ -48,11 +48,17 @@ window.CHARACTERS = {
             <stop offset="45%" stop-color="#E6DAC4"/>
             <stop offset="100%" stop-color="#B3A186"/>
           </linearGradient>
-          <radialGradient id="iris" cx="38%" cy="34%" r="72%">
-            <stop offset="0%" stop-color="#E8BE7B"/>
-            <stop offset="46%" stop-color="#B5772F"/>
-            <stop offset="82%" stop-color="#7A4A1C"/>
-            <stop offset="100%" stop-color="#3E2410"/>
+          <radialGradient id="iris" cx="40%" cy="30%" r="78%">
+            <stop offset="0%" stop-color="#F2D49A"/>
+            <stop offset="30%" stop-color="#D19A4E"/>
+            <stop offset="62%" stop-color="#9C6527"/>
+            <stop offset="88%" stop-color="#5E3A16"/>
+            <stop offset="100%" stop-color="#2E1A0A"/>
+          </radialGradient>
+          <radialGradient id="cheek" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#D9766A" stop-opacity=".34"/>
+            <stop offset="60%" stop-color="#D9766A" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#D9766A" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="lipTop" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#B96A67"/>
@@ -105,7 +111,8 @@ window.CHARACTERS = {
           <path d="M155 186 C155 200 156 210 158 220 C164 228 176 228 182 220 C184 210 185 200 185 186 Z" fill="#8B5637" opacity=".26"/>
           <path d="M159 190 C158 206 159 218 162 230" fill="none" stroke="#F8D3AE" stroke-width="5" opacity=".22" stroke-linecap="round"/>
           <path d="M160 194 C159 210 160 222 163 232" fill="none" stroke="#E7B58D" stroke-width="5" opacity=".25" stroke-linecap="round"/>
-          <ellipse cx="170" cy="248" rx="20" ry="7" fill="#7E4B31" opacity=".28" filter="url(#soft4)"/>
+          <ellipse cx="170" cy="246" rx="20" ry="7" fill="#6E3F28" opacity=".3" filter="url(#soft4)"/>
+          <path d="M150 250 C160 260 180 260 190 250" fill="none" stroke="#6E3F28" stroke-width="7" opacity=".16" filter="url(#soft8)"/>
 
           <g id="head" data-part="head">
             <!-- كتلة الشعر الخلفية -->
@@ -154,27 +161,38 @@ window.CHARACTERS = {
             <path d="M234 130 C236 166 232 198 240 228" fill="none" stroke="#6E4A45" stroke-width="3" opacity=".35" stroke-linecap="round"/>
 
             <!-- حواجب -->
-            <path d="M126 112 C136 104 152 104 161 110" fill="none" stroke="#241A1F" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
-            <path d="M179 110 C188 104 204 104 214 112" fill="none" stroke="#241A1F" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
+            <path d="M126 111 C136 102.5 152 103 161 109" fill="none" stroke="#241A1F" stroke-width="4.6" stroke-linecap="round" opacity=".95"/>
+            <path d="M179 110.5 C188 104.5 204 105 214 113.5" fill="none" stroke="#241A1F" stroke-width="4.1" stroke-linecap="round" opacity=".95"/>
             <path d="M127 110 C137 103 151 103 159 108" fill="none" stroke="#4A3138" stroke-width="1.6" opacity=".5"/>
 
             <!-- عيون -->
             <g>
               <path d="M130 139 C133 130 141 125 149 126 C156 127 161 132 162 139 C159 147 151 151 143 150 C136 149 132 145 130 139 Z" fill="#FFF6EE"/>
               <path d="M210 139 C207 130 199 125 191 126 C184 127 179 132 178 139 C181 147 189 151 197 150 C204 149 208 145 210 139 Z" fill="#FFF6EE"/>
-              <circle cx="146" cy="138" r="8.2" fill="url(#iris)"/>
-              <circle cx="194" cy="138" r="8.2" fill="url(#iris)"/>
+              <circle cx="146" cy="138" r="8.4" fill="url(#iris)"/>
+              <circle cx="146" cy="138" r="8.4" fill="none" stroke="#2A1708" stroke-width="1.1" opacity=".55"/>
+              <circle cx="194" cy="138" r="7.9" fill="url(#iris)"/>
+              <circle cx="194" cy="138" r="7.9" fill="none" stroke="#2A1708" stroke-width="1.1" opacity=".55"/>
+              <path d="M138 133.5 C141 130 152 130 154 134 C149 132 142 132 138 133.5 Z" fill="#3A1F0C" opacity=".35"/>
               <circle cx="146" cy="138" r="3.4" fill="#150F13"/>
               <circle cx="194" cy="138" r="3.4" fill="#150F13"/>
-              <circle cx="143" cy="134.6" r="2.4" fill="#FFFDF8" opacity=".95"/>
-              <circle cx="191" cy="134.6" r="2.4" fill="#FFFDF8" opacity=".95"/>
+              <circle cx="143" cy="134.4" r="2.5" fill="#FFFDF8" opacity=".95"/>
+              <circle cx="191" cy="134.4" r="2.3" fill="#FFFDF8" opacity=".95"/>
+              <circle cx="150.5" cy="141.5" r="1.25" fill="#FFFDF8" opacity=".55"/>
+              <circle cx="197.5" cy="141.2" r="1.15" fill="#FFFDF8" opacity=".5"/>
               <circle cx="149.6" cy="141.4" r="1.2" fill="#FFFDF8" opacity=".5"/>
               <circle cx="197.6" cy="141.4" r="1.2" fill="#FFFDF8" opacity=".5"/>
               <!-- رموش سمكها بيتغير -->
               <path d="M128 139 C131 126 142 120 153 124" fill="none" stroke="#1A1215" stroke-width="4.6" stroke-linecap="round"/>
               <path d="M212 139 C209 126 198 120 187 124" fill="none" stroke="#1A1215" stroke-width="4.6" stroke-linecap="round"/>
-              <path d="M128 139 C130 134 134 131 138 130" fill="none" stroke="#1A1215" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-              <path d="M212 139 C210 134 206 131 202 130" fill="none" stroke="#1A1215" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <path d="M128 139 C130 134 134 131 138 130" fill="none" stroke="#1A1215" stroke-width="2.1" stroke-linecap="round" opacity=".8"/>
+              <path d="M129 137 C128 133 129 130 131 127" fill="none" stroke="#1A1215" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+              <path d="M133 132.5 C132.5 129 133.5 126.5 135 124.5" fill="none" stroke="#1A1215" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+              <path d="M212 139 C210 134 206 131 202 130" fill="none" stroke="#1A1215" stroke-width="2.1" stroke-linecap="round" opacity=".8"/>
+              <path d="M211 137 C212 133 211 130 209 127" fill="none" stroke="#1A1215" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+              <path d="M207 132.5 C207.5 129 206.5 126.5 205 124.5" fill="none" stroke="#1A1215" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+              <path d="M132 137 C136 133 144 131 151 133" fill="none" stroke="#3A1F0C" stroke-width="3.4" opacity=".14" filter="url(#soft4)"/>
+              <path d="M208 137 C204 133 196 131 189 133" fill="none" stroke="#3A1F0C" stroke-width="3.4" opacity=".14" filter="url(#soft4)"/>
               <!-- تجويف العين -->
               <path d="M131 130 C139 120 154 118 163 125" fill="none" stroke="#9A5F41" stroke-width="1.8" opacity=".35"/>
               <path d="M209 130 C201 120 186 118 177 125" fill="none" stroke="#9A5F41" stroke-width="1.8" opacity=".35"/>
@@ -188,19 +206,24 @@ window.CHARACTERS = {
             <!-- مناخير -->
             <path d="M170 146 C168 158 165 168 168 175" fill="none" stroke="#9A5F41" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
             <path d="M166 174 C167 172 169 171 170 172" fill="none" stroke="#FFF0DC" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>
-            <path d="M163 178 C167 182 173 182 177 178" fill="none" stroke="#8B5637" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+            <path d="M163 178 C167 182.5 173 182.5 177 178" fill="none" stroke="#8B5637" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+            <ellipse cx="165.4" cy="179.6" rx="1.9" ry="1.2" fill="#7A4629" opacity=".5"/>
+            <ellipse cx="174.6" cy="179.2" rx="1.7" ry="1.1" fill="#7A4629" opacity=".45"/>
+            <path d="M167 150 C164 162 162 172 165 178" fill="none" stroke="#7A4629" stroke-width="4" opacity=".12" stroke-linecap="round" filter="url(#soft4)"/>
             <ellipse cx="170" cy="180" rx="8" ry="3.4" fill="#8B5637" opacity=".12" filter="url(#soft4)"/>
 
             <!-- خدود -->
-            <ellipse cx="128" cy="164" rx="16" ry="10" fill="url(#blush)"/>
-            <ellipse cx="212" cy="164" rx="16" ry="10" fill="url(#blush)"/>
+            <ellipse cx="128" cy="164" rx="19" ry="12" fill="url(#cheek)"/>
+            <ellipse cx="212" cy="163" rx="18" ry="11.5" fill="url(#cheek)"/>
+            <ellipse cx="124" cy="152" rx="9" ry="6" fill="#FFE7C9" opacity=".18" filter="url(#soft4)"/>
 
             <!-- شفايف -->
             <g id="mouthG">
-              <path d="M155 192 C160 187 166 186 170 188 C174 186 180 187 185 192 C177 195 163 195 155 192 Z" fill="url(#lipTop)"/>
-              <path d="M155 193 C162 202 178 202 185 193 C178 198 162 198 155 193 Z" fill="url(#lipBot)"/>
-              <path d="M155 192 C163 196 177 196 185 192" fill="none" stroke="#6E3232" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
-              <ellipse cx="170" cy="196" rx="4.5" ry="2" fill="#E9A9A2" opacity=".35"/>
+              <path d="M154.5 191.5 C160 186 166.5 185 170 187.4 C173.5 185.4 180 186.4 185.5 192.2 C177 194.6 163 194.8 154.5 191.5 Z" fill="url(#lipTop)"/>
+              <path d="M154.5 192.2 C161 201.6 178.5 201.2 185.5 192.2 C177 197.4 162.5 197.6 154.5 192.2 Z" fill="url(#lipBot)"/>
+              <path d="M154.5 191.8 C163 195.6 177.5 195.2 185.5 192.2" fill="none" stroke="#5E2A2A" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+              <path d="M160 194.6 C165 196.4 176 196 181 194.2" fill="none" stroke="#E7A49C" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+              <ellipse cx="168.4" cy="197.4" rx="4" ry="1.6" fill="#F0B4AC" opacity=".32"/>
               <ellipse id="mouthOpen" data-part="mouth" cx="170" cy="194" rx="9.5" ry="0" fill="#5A2828"/>
             </g>
             <ellipse cx="170" cy="214" rx="18" ry="7" fill="#FFF0DC" opacity=".07" filter="url(#soft4)"/>
