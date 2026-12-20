@@ -15,7 +15,9 @@
     talk: $('talkBtn'), kb: $('kbBtn'), mute: $('muteBtn'), typebar: $('typebar'), input: $('typeInput'),
     send: $('sendBtn'), toast: $('toast'), toastText: $('toastText'), waveArc: $('waveArc'),
     sheet: $('packSheet'), packBar: $('packBar'), packGo: $('packGo'), packBrowser: $('packBrowser'),
-    packTitle: $('packTitle'), packBody: $('packBody'), charName: $('charName')
+    packTitle: $('packTitle'), packBody: $('packBody'), charName: $('charName'),
+    setBtn: $('setBtn'), voiceSheet: $('voiceSheet'), voiceList: $('voiceList'),
+    voiceClose: $('voiceClose'), voiceCopy: $('voiceCopy'), voiceHint: $('voiceHint')
   };
 
   /* ===== اللغة ===== */
@@ -112,6 +114,23 @@
     }
     window.addEventListener('resize', resize);
     resize(); draw();
+  })();
+
+  /* الإضاءة: بتتفاعل مع حالتها وصوتها */
+  (function lightLoop() {
+    var t = 0, lvl = 0;
+    function frame() {
+      t += 0.05;
+      var st = engine.state;
+      var target = st === 'speaking' ? 0.55 + 0.45 * Math.abs(Math.sin(t * 3.1) * Math.cos(t * 1.3))
+                 : st === 'listening' ? 0.22 + 0.16 * Math.abs(Math.sin(t * 1.1))
+                 : 0.08 + 0.05 * Math.abs(Math.sin(t * 0.35));
+      lvl += (target - lvl) * 0.14;
+      el.call.style.setProperty('--lvl', lvl.toFixed(3));
+      el.call.style.setProperty('--spin', (t * 22 % 360).toFixed(1) + 'deg');
+      requestAnimationFrame(frame);
+    }
+    frame();
   })();
 
   function toast(t) {
@@ -285,6 +304,83 @@
     toast(m ? S.soundOff : S.soundOn);
   });
 
+  /* ===== الأصوات ===== */
+  var TEST_SENT = 'إزيك يا جيمي، أنا بيكي، عاملة إيه النهاردة؟';
+  function voiceRow(v, idx) {
+    var d = document.createElement('div');
+    d.className = 'v';
+    d.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #24252a';
+    var m = document.createElement('div');
+    m.style.cssText = 'flex:1;min-width:0';
+    var n = document.createElement('div');
+    n.style.cssText = 'font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    n.textContent = v.name || '(بدون اسم)';
+    if (v.default) { var b = document.createElement('span'); b.textContent = 'افتراضي'; b.style.cssText = 'font-size:10px;background:#2A2C24;color:#D3FD37;border-radius:99px;padding:2px 6px;margin-inline-start:6px'; n.appendChild(b); }
+    var l = document.createElement('div');
+    l.style.cssText = 'font-size:11px;color:#8A8C80;margin-top:2px';
+    l.textContent = v.lang + (v.localService ? ' · على الجهاز' : ' · شبكة');
+    m.appendChild(n); m.appendChild(l);
+    var btn = document.createElement('button');
+    btn.textContent = 'جرّب';
+    btn.style.cssText = 'min-width:62px;font-size:12.5px;padding:8px 10px';
+    btn.onclick = function () {
+      try { speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(TEST_SENT);
+      u.voice = v; u.lang = v.lang; u.rate = 1; u.pitch = 1;
+      btn.textContent = 'بيتكلم…';
+      u.onend = u.onerror = function () { btn.textContent = 'جرّب'; };
+      speechSynthesis.speak(u);
+    };
+    var pick = document.createElement('button');
+    pick.textContent = 'اختار';
+    pick.style.cssText = 'min-width:56px;font-size:12.5px;padding:8px 10px';
+    pick.onclick = function () {
+      var ar = arabicVoices();
+      var i = ar.indexOf(v);
+      engine.setVoice(i >= 0 ? i : null);
+      localStorage.setItem('becky.voiceName', v.name || '');
+      toast('الصوت اتغير');
+    };
+    d.appendChild(m); d.appendChild(btn); d.appendChild(pick);
+    return d;
+  }
+
+  function arabicVoices() {
+    var all = ('speechSynthesis' in window) ? (speechSynthesis.getVoices() || []) : [];
+    var ar = all.filter(function (v) { return /^ar/i.test(v.lang); });
+    ar.sort(function (a, b) {
+      var ae = /^ar[-_]EG/i.test(a.lang) ? 0 : 1, be = /^ar[-_]EG/i.test(b.lang) ? 0 : 1;
+      return ae - be;
+    });
+    return ar;
+  }
+
+  function renderVoices() {
+    var ar = arabicVoices();
+    el.voiceList.innerHTML = '';
+    if (!ar.length) {
+      var e = document.createElement('div');
+      e.style.cssText = 'font-size:13px;color:#9A9C90;line-height:1.7;padding:6px 0';
+      e.textContent = 'مفيش صوت عربي على الجهاز ده. بيتظبط من إعدادات أندرويد ← اللغة والإدخال ← تحويل النص لكلام.';
+      el.voiceList.appendChild(e);
+      return;
+    }
+    ar.forEach(function (v) { el.voiceList.appendChild(voiceRow(v)); });
+  }
+
+  el.setBtn.addEventListener('click', function () {
+    renderVoices();
+    el.voiceSheet.classList.add('open');
+  });
+  el.voiceClose.addEventListener('click', function () { el.voiceSheet.classList.remove('open'); });
+  el.voiceCopy.addEventListener('click', function () {
+    var ar = arabicVoices();
+    var txt = ar.map(function (v) { return [v.name, v.lang, v.localService ? 'على الجهاز' : 'شبكة'].join(' | '); }).join('\n');
+    if (!txt) txt = 'مفيش أصوات عربية';
+    try { navigator.clipboard.writeText(txt); } catch (e) {}
+    el.voiceHint.textContent = txt;
+  });
+
   /* ===== المؤقت ===== */
   var startedAt = Date.now();
   setInterval(function () {
@@ -292,6 +388,16 @@
     var m = Math.floor(s / 60);
     el.timer.textContent = (m < 10 ? '0' + m : m) + ':' + (s % 60 < 10 ? '0' + s % 60 : s % 60);
   }, 1000);
+
+  if ('speechSynthesis' in window) {
+    var savedVoice = localStorage.getItem('becky.voiceName');
+    if (savedVoice) {
+      speechSynthesis.onvoiceschanged = function () {
+        var i = arabicVoices().findIndex(function (v) { return v.name === savedVoice; });
+        if (i >= 0) engine.setVoice(i);
+      };
+    }
+  }
 
   renderQueue();
   engine.setState('idle');

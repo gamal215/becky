@@ -17,7 +17,9 @@ html,body{margin:0;height:100%;background:#121114;color:#F3F2EE;
   font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;overflow:hidden}
 #call{position:fixed;inset:0;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:52px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:52px;
+  background:linear-gradient(180deg,rgba(30,31,30,.55),rgba(18,17,20,0));
+  border-radius:18px;padding:6px 8px 8px}
 .who{display:flex;flex-direction:column;gap:4px}
 .name{font-size:20px;font-weight:700;letter-spacing:.2px}
 .status{font-size:13px;color:#9A9C90;display:flex;align-items:center;gap:6px}
@@ -28,11 +30,31 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .stage{position:relative;width:min(90vw,336px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 34%,#3A2C2A 0%,#1E1A1C 62%,#151315 100%);
-  box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);transition:box-shadow .5s}
+  box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06),
+    inset 0 -30px 60px rgba(0,0,0,.35);transition:box-shadow .6s ease, transform .6s ease}
+.stage::before{content:'';position:absolute;inset:-2px;border-radius:50%;padding:1px;
+  background:conic-gradient(from calc(var(--spin,0deg)) at 50% 50%,
+    rgba(211,253,55,calc(.10 + .35 * var(--lvl,0))) 0deg,
+    rgba(255,255,255,.05) 90deg,
+    rgba(255,196,140,calc(.08 + .25 * var(--lvl,0))) 190deg,
+    rgba(255,255,255,.03) 300deg,
+    rgba(211,253,55,calc(.10 + .35 * var(--lvl,0))) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.stage::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 38% 22%, rgba(255,226,180,calc(.10 + .35 * var(--lvl,0))) 0%, rgba(255,226,180,0) 55%);
+  transition:opacity .3s}
+.is-speaking .stage{transform:translateY(-2px)}
 .stage svg{width:100%;height:100%;display:block}
 .is-speaking .stage{box-shadow:0 18px 60px rgba(211,253,55,.10), inset 0 0 0 1px rgba(211,253,55,.16)}
 .is-listening .stage{box-shadow:0 18px 60px rgba(211,253,55,.14), inset 0 0 0 1px rgba(211,253,55,.22)}
 #wave{width:min(76vw,290px);height:34px;display:block;opacity:.9}
+.dock{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mini,.big{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mini{background:linear-gradient(180deg,rgba(46,47,44,.75),rgba(24,25,24,.85));
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07)}
+.big{background:linear-gradient(180deg,#E4FF6E,#C4F02A);border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 12px 30px rgba(196,240,42,.28), inset 0 1px 0 rgba(255,255,255,.6)}
 .line{min-height:38px;max-height:76px;overflow:hidden;font-size:14px;line-height:1.5;color:#C9C7BE;
   text-align:center;padding:0 6px;transition:opacity .25s}
 .line.queued{color:#D3FD37}
@@ -103,6 +125,9 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px}
         <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></svg>
         <svg id="stopIcon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor"/></svg>
       </button>
+      <button class="mini" id="setBtn" aria-label="الأصوات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.05A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.05A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.05A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.05a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.05a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      </button>
       <button class="mini" id="muteBtn" aria-label="الصوت">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5h3.5L13 5v14L7.5 14.5H4z"/><path id="waveArc" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
       </button>
@@ -115,6 +140,18 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px}
     <button id="sendBtn">إرسال</button>
   </div>
   <div id="toast"><span id="toastText"></span></div>
+
+  <div class="sheet" id="voiceSheet">
+    <div class="card">
+      <h2>صوت بيكي</h2>
+      <p id="voiceHint">اختار صوت وجرّبه: «إزيك يا جيمي، أنا بيكي، عاملة إيه النهاردة؟»</p>
+      <div id="voiceList" style="max-height:46vh;overflow:auto"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="voiceClose">تم</button>
+        <button id="voiceCopy">انسخ القايمة</button>
+      </div>
+    </div>
+  </div>
 
   <div class="sheet" id="packSheet">
     <div class="card">

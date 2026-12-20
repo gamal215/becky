@@ -1,4 +1,4 @@
-/* شخصية بيكي — رسمة ومعلومات صاحبها
+/* شخصية بيكي — رسمة مرسومة بإيد
    أي شخصية تانية: نفس الشكل، وأجزاؤها متعلّمة بـ data-part="head|bust|lid|mouth|strand"
    © جمال أيمن */
 window.CHARACTERS = {
@@ -9,162 +9,207 @@ window.CHARACTERS = {
     langs: ['ar-EG', 'en-US'],
     tier: 'free',
     svg: `
-<svg id="becky" viewBox="0 0 340 340" role="img" aria-label="بيكي">
+      <svg viewBox="0 0 340 340" role="img" aria-label="بيكي">
         <defs>
-          <radialGradient id="bgGlow" cx="50%" cy="30%" r="72%">
-            <stop offset="0%" stop-color="#7A5643" stop-opacity=".9"/>
-            <stop offset="45%" stop-color="#3F2F2C" stop-opacity=".7"/>
-            <stop offset="100%" stop-color="#1B171A" stop-opacity=".25"/>
+          <!-- إضاءة دافية من فوق شمال -->
+          <radialGradient id="keyLight" cx="32%" cy="18%" r="72%">
+            <stop offset="0%" stop-color="#FFD9AE" stop-opacity=".55"/>
+            <stop offset="45%" stop-color="#FFC48A" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="skin" x1=".25" y1="0" x2=".85" y2="1">
-            <stop offset="0%" stop-color="#F7D2AE"/>
-            <stop offset="45%" stop-color="#E8B88F"/>
-            <stop offset="100%" stop-color="#C68A61"/>
+          <radialGradient id="bgGlow" cx="50%" cy="34%" r="74%">
+            <stop offset="0%" stop-color="#6E4B38" stop-opacity=".95"/>
+            <stop offset="42%" stop-color="#3B2B27" stop-opacity=".8"/>
+            <stop offset="100%" stop-color="#151215" stop-opacity=".3"/>
+          </radialGradient>
+          <linearGradient id="skin" x1=".28" y1="0" x2=".82" y2="1">
+            <stop offset="0%" stop-color="#F8D3AE"/>
+            <stop offset="38%" stop-color="#EDBB93"/>
+            <stop offset="72%" stop-color="#D89A6F"/>
+            <stop offset="100%" stop-color="#BC7C55"/>
           </linearGradient>
-          <linearGradient id="skinShade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#C38765"/>
-            <stop offset="100%" stop-color="#9E6646"/>
+          <linearGradient id="skinDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C2855F"/>
+            <stop offset="100%" stop-color="#9A5F41"/>
           </linearGradient>
-          <linearGradient id="hair" x1=".15" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#513A3E"/>
-            <stop offset="38%" stop-color="#2E2126"/>
-            <stop offset="100%" stop-color="#171114"/>
+          <linearGradient id="hairBase" x1=".1" y1="0" x2=".95" y2="1">
+            <stop offset="0%" stop-color="#5A3F41"/>
+            <stop offset="34%" stop-color="#33242A"/>
+            <stop offset="72%" stop-color="#221820"/>
+            <stop offset="100%" stop-color="#150F13"/>
           </linearGradient>
-          <linearGradient id="hairLight" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#A07365" stop-opacity=".8"/>
+          <linearGradient id="hairShine" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B98A73" stop-opacity=".55"/>
+            <stop offset="55%" stop-color="#7A544C" stop-opacity=".18"/>
             <stop offset="100%" stop-color="#3A2A2E" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="linen" x1=".25" y1="0" x2=".75" y2="1">
-            <stop offset="0%" stop-color="#F7EFE1"/>
-            <stop offset="55%" stop-color="#E0D4BD"/>
-            <stop offset="100%" stop-color="#B2A186"/>
+          <linearGradient id="linen" x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0%" stop-color="#FBF3E6"/>
+            <stop offset="45%" stop-color="#E6DAC4"/>
+            <stop offset="100%" stop-color="#B3A186"/>
           </linearGradient>
-          <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5E3618"/>
-            <stop offset="48%" stop-color="#A96A31"/>
-            <stop offset="100%" stop-color="#E3B26C"/>
+          <radialGradient id="iris" cx="38%" cy="34%" r="72%">
+            <stop offset="0%" stop-color="#E8BE7B"/>
+            <stop offset="46%" stop-color="#B5772F"/>
+            <stop offset="82%" stop-color="#7A4A1C"/>
+            <stop offset="100%" stop-color="#3E2410"/>
+          </radialGradient>
+          <linearGradient id="lipTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B96A67"/>
+            <stop offset="100%" stop-color="#8E4746"/>
           </linearGradient>
-          <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#AE6060"/>
-            <stop offset="100%" stop-color="#8B4747"/>
+          <linearGradient id="lipBot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C77672"/>
+            <stop offset="100%" stop-color="#9C5350"/>
           </linearGradient>
           <radialGradient id="blush" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#DE7A6B" stop-opacity=".3"/>
-            <stop offset="100%" stop-color="#DE7A6B" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#D9766A" stop-opacity=".32"/>
+            <stop offset="100%" stop-color="#D9766A" stop-opacity="0"/>
           </radialGradient>
-          <radialGradient id="rim" cx="26%" cy="14%" r="66%">
-            <stop offset="0%" stop-color="#FFF2E0" stop-opacity=".5"/>
-            <stop offset="55%" stop-color="#FFF2E0" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="soft" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
-          <filter id="soft2" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="4"/></filter>
-          <filter id="soft3" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="1.8"/></filter>
+          <!-- ورق/قماش: نويز خفيف يدي إحساس الرسم -->
+          <filter id="paint" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+            <feComposite operator="in" in2="SourceGraphic"/>
+          </filter>
+          <filter id="soft4" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="soft8" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="soft14" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
         </defs>
 
         <rect width="340" height="340" fill="url(#bgGlow)"/>
+        <rect width="340" height="340" fill="url(#keyLight)" id="keyLightRect"/>
 
-        <g id="bust" data-part="bust">
-          <!-- shoulders + blouse -->
-          <path d="M-14 340 C-8 300 34 266 96 256 C130 250 210 250 244 256 C306 266 348 300 354 340 Z" fill="url(#linen)"/>
-          <path d="M-14 340 C-8 300 34 266 96 256 C130 250 210 250 244 256 C306 266 348 300 354 340 Z" fill="url(#rim)" opacity=".45"/>
-          <!-- sleeve seams -->
-          <path d="M56 300 C74 276 96 264 122 260" fill="none" stroke="#A8957B" stroke-width="1.8" opacity=".35"/>
-          <path d="M284 300 C266 276 244 264 218 260" fill="none" stroke="#A8957B" stroke-width="1.8" opacity=".35"/>
-          <!-- collar scoop -->
-          <path d="M136 258 C146 288 194 288 204 258" fill="#EAE0CD"/>
-          <path d="M136 258 C146 288 194 288 204 258" fill="none" stroke="#BCAB92" stroke-width="2.4" opacity=".85"/>
-          <path d="M136 258 C146 282 194 282 204 258" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".4"/>
-          <!-- folds -->
-          <path d="M104 320 C120 300 142 292 164 292" fill="none" stroke="#B0A086" stroke-width="1.5" opacity=".35"/>
-          <path d="M236 320 C220 300 198 292 176 292" fill="none" stroke="#B0A086" stroke-width="1.5" opacity=".35"/>
-          <circle cx="170" cy="300" r="3.8" fill="#D3FD37" opacity=".85"/>
+        <g id="bust" data-part="bust" filter="url(#paint)">
+          <!-- كتفين وقماش كتان -->
+          <path d="M-16 340 C-10 300 30 264 92 253 C128 247 212 247 248 253 C310 264 350 300 356 340 Z" fill="url(#linen)"/>
+          <path d="M-16 340 C-10 300 30 264 92 253 C128 247 212 247 248 253 C310 264 350 300 356 340 Z" fill="url(#keyLight)" opacity=".5"/>
+          <!-- طيّات القماش -->
+          <path d="M64 300 C86 278 110 266 134 260" fill="none" stroke="#A28F73" stroke-width="2.2" opacity=".32" stroke-linecap="round"/>
+          <path d="M276 300 C254 278 230 266 206 260" fill="none" stroke="#A28F73" stroke-width="2.2" opacity=".32" stroke-linecap="round"/>
+          <path d="M118 318 C138 298 156 290 170 289" fill="none" stroke="#B5A488" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>
+          <path d="M222 318 C202 298 184 290 170 289" fill="none" stroke="#B5A488" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>
+          <!-- ياقة -->
+          <path d="M134 256 C144 290 196 290 206 256" fill="#F0E6D4"/>
+          <path d="M134 256 C144 290 196 290 206 256" fill="none" stroke="#B9A88D" stroke-width="2.6" opacity=".85"/>
+          <path d="M137 258 C146 286 194 286 203 258" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".45"/>
+          <circle cx="170" cy="300" r="3.6" fill="#D3FD37" opacity=".8"/>
 
-          <!-- neck -->
-          <path d="M155 190 h30 v48 c0 12 -30 12 -30 0 z" fill="url(#skin)"/>
-          <path d="M155 190 h30 v9 c-8 10 -22 10 -30 0 z" fill="#8B5838" opacity=".38"/>
-          <path d="M158 194 v40" stroke="#E4B08A" stroke-width="4" opacity=".18" stroke-linecap="round"/>
-          <ellipse cx="170" cy="246" rx="19" ry="7" fill="#8B5838" opacity=".2" filter="url(#soft2)"/>
+          <!-- رقبة -->
+          <path d="M155 186 C155 212 157 230 161 244 C166 250 174 250 179 244 C183 230 185 212 185 186 Z" fill="url(#skin)"/>
+          <path d="M155 186 C155 200 156 210 158 220 C164 228 176 228 182 220 C184 210 185 200 185 186 Z" fill="#8B5637" opacity=".26"/>
+          <path d="M159 190 C158 206 159 218 162 230" fill="none" stroke="#F8D3AE" stroke-width="5" opacity=".22" stroke-linecap="round"/>
+          <path d="M160 194 C159 210 160 222 163 232" fill="none" stroke="#E7B58D" stroke-width="5" opacity=".25" stroke-linecap="round"/>
+          <ellipse cx="170" cy="248" rx="20" ry="7" fill="#7E4B31" opacity=".28" filter="url(#soft4)"/>
 
           <g id="head" data-part="head">
-            <!-- hair mass -->
-            <path d="M72 146 C68 74 108 26 170 26 C232 26 272 74 268 146
-                     C266 194 278 244 294 288 C262 284 234 262 226 232 L114 232
-                     C106 262 78 284 46 288 C62 244 74 194 72 146 Z" fill="url(#hair)"/>
-            <!-- ears -->
-            <ellipse cx="98" cy="152" rx="7" ry="11.5" fill="url(#skinShade)"/>
-            <ellipse cx="242" cy="152" rx="7" ry="11.5" fill="url(#skinShade)"/>
+            <!-- كتلة الشعر الخلفية -->
+            <path d="M74 150 C68 76 106 24 170 24 C234 24 272 76 266 150 C264 200 276 248 292 292
+                     C258 288 230 266 222 234 L118 234 C110 266 82 288 48 292 C64 248 76 200 74 150 Z" fill="url(#hairBase)"/>
+            <!-- خصلات طويلة على الكتفين -->
+            <path d="M78 150 C74 190 80 232 66 276 C92 262 100 220 96 176 C94 164 86 154 78 150 Z" fill="#241A1F"/>
+            <path d="M262 150 C266 190 260 232 274 276 C248 262 240 220 244 176 C246 164 254 154 262 150 Z" fill="#241A1F"/>
+            <!-- أذن -->
+            <path d="M100 148 C94 142 88 146 88 154 C88 164 94 172 100 172 C104 164 104 154 100 148 Z" fill="url(#skinDeep)"/>
+            <path d="M240 148 C246 142 252 146 252 154 C252 164 246 172 240 172 C236 164 236 154 240 148 Z" fill="url(#skinDeep)"/>
 
-            <!-- face -->
-            <path d="M100 116 C100 80 130 52 170 52 C210 52 240 80 240 116 C240 160 232 192 212 214
-                     C198 229 184 238 170 238 C156 238 142 229 128 214 C108 192 100 160 100 116 Z" fill="url(#skin)"/>
-            <path d="M100 116 C100 80 130 52 170 52 C210 52 240 80 240 116 C240 160 232 192 212 214
-                     C198 229 184 238 170 238 C156 238 142 229 128 214 C108 192 100 160 100 116 Z" fill="url(#rim)"/>
-            <!-- side shadow -->
-            <path d="M222 120 C230 162 218 198 200 218 C216 196 224 162 222 120 Z" fill="#9E6646" opacity=".42" filter="url(#soft)"/>
-            <path d="M124 204 C136 222 152 232 170 234 C152 234 136 224 124 204 Z" fill="#9E6646" opacity=".26" filter="url(#soft2)"/>
-            <ellipse cx="170" cy="224" rx="24" ry="11" fill="#FFFFFF" opacity=".05" filter="url(#soft)"/>
-            <!-- forehead shadow under fringe -->
-            <path d="M104 104 C120 122 150 130 176 122 C196 116 208 104 214 90 C224 104 232 112 236 118
-                     C226 132 206 140 182 140 C152 140 122 130 104 104 Z" fill="#A56C4B" opacity=".18" filter="url(#soft2)"/>
+            <!-- الوش -->
+            <path d="M100 118 C100 80 130 52 170 52 C210 52 240 80 240 118 C240 160 232 192 212 214
+                     C198 229 184 238 170 238 C156 238 142 229 128 214 C108 192 100 160 100 118 Z" fill="url(#skin)"/>
+            <!-- نور -->
+            <path d="M100 118 C100 80 130 52 170 52 C210 52 240 80 240 118 C240 160 232 192 212 214
+                     C198 229 184 238 170 238 C156 238 142 229 128 214 C108 192 100 160 100 118 Z" fill="url(#keyLight)"/>
+            <!-- ظل الجنبة اليمين -->
+            <path d="M218 116 C228 158 216 196 198 216 C214 194 222 158 220 118 Z" fill="#9A5F41" opacity=".45" filter="url(#soft8)"/>
+            <!-- خد وعضم الوجنة -->
+            <ellipse cx="126" cy="150" rx="16" ry="11" fill="#F8D3AE" opacity=".35" filter="url(#soft8)"/>
+            <path d="M120 200 C132 218 148 228 170 230 C150 232 132 222 120 200 Z" fill="#9A5F41" opacity=".3" filter="url(#soft4)"/>
+            <!-- ظل تحت الغرة -->
+            <path d="M104 104 C122 124 150 132 176 124 C196 118 208 104 214 90 C226 104 234 112 238 118
+                     C228 134 206 142 182 142 C152 142 122 132 104 104 Z" fill="#9A5F41" opacity=".22" filter="url(#soft8)"/>
 
-            <!-- fringe: sweep from right temple across -->
-            <path d="M100 116 C102 78 130 50 170 50 C208 50 236 68 246 96
-                     C240 82 226 72 210 72 C202 92 182 106 158 110 C138 113 118 108 106 98
-                     C102 103 100 110 100 116 Z" fill="url(#hair)"/>
-            <path d="M210 72 C198 94 176 108 152 110 C134 112 116 108 106 98
-                     C122 116 146 120 166 114 C188 108 202 92 210 72 Z" fill="url(#hairLight)" opacity=".65"/>
-            <path d="M120 66 C140 48 166 40 194 44" fill="none" stroke="url(#hairLight)" stroke-width="7" stroke-linecap="round" opacity=".5" filter="url(#soft2)"/>
+            <!-- غرة: خصلات مرسومة، كل خصلة شكل مت tapered -->
+            <path d="M100 118 C102 78 132 48 170 48 C206 48 234 66 245 94
+                     C238 78 224 68 208 68 C200 88 182 102 158 106 C138 109 118 104 106 94
+                     C102 100 100 110 100 118 Z" fill="url(#hairBase)"/>
+            <path d="M208 68 C196 92 174 106 150 108 C132 110 114 106 104 96
+                     C120 114 146 118 166 112 C188 106 202 90 208 68 Z" fill="url(#hairShine)" opacity=".8"/>
+            <!-- خصلات فوق الجبهة -->
+            <path d="M124 74 C140 58 164 50 188 52 C166 56 146 66 134 82 C130 78 127 76 124 74 Z" fill="#6E4A45" opacity=".55"/>
+            <path d="M150 62 C168 54 188 54 204 62 C186 62 168 66 154 74 C152 70 151 66 150 62 Z" fill="#8A5F55" opacity=".4"/>
+            <path d="M118 88 C132 72 152 62 174 60 C152 66 136 76 126 92 Z" fill="#7A534C" opacity=".45"/>
+            <!-- خصلات جانبية -->
+            <path data-part="strand" d="M102 120 C98 160 102 200 90 244 C110 230 116 194 114 158 C113 144 108 130 102 120 Z" fill="#2A1E24"/>
+            <path d="M96 140 C92 176 96 214 84 252 C100 240 106 206 104 172 C103 158 100 148 96 140 Z" fill="#33242A" opacity=".85"/>
+            <path d="M246 138 C250 174 246 212 258 250 C242 238 236 204 238 170 C239 156 242 146 246 138 Z" fill="#33242A" opacity=".8"/>
+            <path d="M112 60 C126 44 148 34 172 32" fill="none" stroke="#C89A82" stroke-width="7" opacity=".26" stroke-linecap="round" filter="url(#soft4)"/>
+            <path d="M84 128 C78 168 82 212 72 250" fill="none" stroke="#8A5F55" stroke-width="3.4" opacity=".28" stroke-linecap="round" filter="url(#soft4)"/>
+            <path d="M106 130 C104 166 108 198 100 228" fill="none" stroke="#6E4A45" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+            <path data-part="strand" d="M238 118 C244 158 240 200 252 244 C232 230 226 194 228 158 C229 144 232 130 238 118 Z" fill="#2A1E24"/>
+            <path d="M234 130 C236 166 232 198 240 228" fill="none" stroke="#6E4A45" stroke-width="3" opacity=".35" stroke-linecap="round"/>
 
-            <!-- front strands -->
-            <path data-part="strand" d="M102 122 C96 164 100 204 88 244 C108 230 116 194 114 156 C113 142 108 130 102 122 Z" fill="url(#hair)"/>
-            <path data-part="strand" d="M238 120 C244 162 240 204 252 244 C232 230 224 194 226 156 C227 142 232 128 238 120 Z" fill="url(#hair)"/>
+            <!-- حواجب -->
+            <path d="M126 112 C136 104 152 104 161 110" fill="none" stroke="#241A1F" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
+            <path d="M179 110 C188 104 204 104 214 112" fill="none" stroke="#241A1F" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
+            <path d="M127 110 C137 103 151 103 159 108" fill="none" stroke="#4A3138" stroke-width="1.6" opacity=".5"/>
 
-            <!-- brows -->
-            <path d="M128 112 C138 105 154 105 162 110" fill="none" stroke="#2B1F24" stroke-width="4" stroke-linecap="round" opacity=".92"/>
-            <path d="M178 110 C186 105 202 105 212 112" fill="none" stroke="#2B1F24" stroke-width="4" stroke-linecap="round" opacity=".92"/>
-
-            <!-- eyes -->
+            <!-- عيون -->
             <g>
-              <path d="M131 139 C134 131 141 127 148 128 C155 129 159 133 160 139 C157 147 150 150 143 149 C137 148 132 144 131 139 Z" fill="#FFF8F1"/>
-              <path d="M209 139 C206 131 199 127 192 128 C185 129 181 133 180 139 C183 147 190 150 197 149 C203 148 208 144 209 139 Z" fill="#FFF8F1"/>
-              <circle cx="146" cy="139" r="7.4" fill="url(#iris)"/>
-              <circle cx="194" cy="139" r="7.4" fill="url(#iris)"/>
-              <circle cx="146" cy="139" r="3.3" fill="#1B1316"/>
-              <circle cx="194" cy="139" r="3.3" fill="#1B1316"/>
-              <circle cx="143.6" cy="136.2" r="2.1" fill="#FFFFFF" opacity=".95"/>
-              <circle cx="191.6" cy="136.2" r="2.1" fill="#FFFFFF" opacity=".95"/>
-              <!-- lash line -->
-              <path d="M129 139 C132 128 142 123 151 125" fill="none" stroke="#1E1518" stroke-width="4.2" stroke-linecap="round"/>
-              <path d="M211 139 C208 128 198 123 189 125" fill="none" stroke="#1E1518" stroke-width="4.2" stroke-linecap="round"/>
-              <!-- crease -->
-              <path d="M131 130 C139 121 153 119 162 125" fill="none" stroke="#A56C4B" stroke-width="1.5" opacity=".3"/>
-              <path d="M209 130 C201 121 187 119 178 125" fill="none" stroke="#A56C4B" stroke-width="1.5" opacity=".3"/>
-              <!-- lower lid -->
-              <path d="M135 145 C141 149 151 149 157 144" fill="none" stroke="#8B5838" stroke-width="1.1" opacity=".28"/>
-              <path d="M205 145 C199 149 189 149 183 144" fill="none" stroke="#8B5838" stroke-width="1.1" opacity=".28"/>
-              <ellipse class="lid" data-part="lid" cx="146" cy="139" rx="18" ry="12" fill="url(#skin)"/>
-              <ellipse class="lid lidR" data-part="lid" cx="194" cy="139" rx="18" ry="12" fill="url(#skin)"/>
+              <path d="M130 139 C133 130 141 125 149 126 C156 127 161 132 162 139 C159 147 151 151 143 150 C136 149 132 145 130 139 Z" fill="#FFF6EE"/>
+              <path d="M210 139 C207 130 199 125 191 126 C184 127 179 132 178 139 C181 147 189 151 197 150 C204 149 208 145 210 139 Z" fill="#FFF6EE"/>
+              <circle cx="146" cy="138" r="8.2" fill="url(#iris)"/>
+              <circle cx="194" cy="138" r="8.2" fill="url(#iris)"/>
+              <circle cx="146" cy="138" r="3.4" fill="#150F13"/>
+              <circle cx="194" cy="138" r="3.4" fill="#150F13"/>
+              <circle cx="143" cy="134.6" r="2.4" fill="#FFFDF8" opacity=".95"/>
+              <circle cx="191" cy="134.6" r="2.4" fill="#FFFDF8" opacity=".95"/>
+              <circle cx="149.6" cy="141.4" r="1.2" fill="#FFFDF8" opacity=".5"/>
+              <circle cx="197.6" cy="141.4" r="1.2" fill="#FFFDF8" opacity=".5"/>
+              <!-- رموش سمكها بيتغير -->
+              <path d="M128 139 C131 126 142 120 153 124" fill="none" stroke="#1A1215" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M212 139 C209 126 198 120 187 124" fill="none" stroke="#1A1215" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M128 139 C130 134 134 131 138 130" fill="none" stroke="#1A1215" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <path d="M212 139 C210 134 206 131 202 130" fill="none" stroke="#1A1215" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <!-- تجويف العين -->
+              <path d="M131 130 C139 120 154 118 163 125" fill="none" stroke="#9A5F41" stroke-width="1.8" opacity=".35"/>
+              <path d="M209 130 C201 120 186 118 177 125" fill="none" stroke="#9A5F41" stroke-width="1.8" opacity=".35"/>
+              <!-- الجفن السفلي -->
+              <path d="M134 146 C141 150 152 150 158 145" fill="none" stroke="#8B5637" stroke-width="1.3" opacity=".32"/>
+              <path d="M206 146 C199 150 188 150 182 145" fill="none" stroke="#8B5637" stroke-width="1.3" opacity=".32"/>
+              <ellipse class="lid" data-part="lid" cx="146" cy="138" rx="18" ry="12" fill="url(#skin)"/>
+              <ellipse class="lid lidR" data-part="lid" cx="194" cy="138" rx="18" ry="12" fill="url(#skin)"/>
             </g>
 
-            <!-- nose -->
-            <path d="M170 148 C167 162 164 172 168 178" fill="none" stroke="#A56C4B" stroke-width="2" stroke-linecap="round" opacity=".35"/>
-            <path d="M164 180 C167 183 173 183 176 180" fill="none" stroke="#8B5838" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
-            <ellipse cx="170" cy="182" rx="7" ry="3" fill="#8B5838" opacity=".1" filter="url(#soft3)"/>
+            <!-- مناخير -->
+            <path d="M170 146 C168 158 165 168 168 175" fill="none" stroke="#9A5F41" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+            <path d="M166 174 C167 172 169 171 170 172" fill="none" stroke="#FFF0DC" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>
+            <path d="M163 178 C167 182 173 182 177 178" fill="none" stroke="#8B5637" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+            <ellipse cx="170" cy="180" rx="8" ry="3.4" fill="#8B5637" opacity=".12" filter="url(#soft4)"/>
 
-            <!-- blush -->
-            <ellipse cx="130" cy="166" rx="15" ry="9" fill="url(#blush)"/>
-            <ellipse cx="210" cy="166" rx="15" ry="9" fill="url(#blush)"/>
+            <!-- خدود -->
+            <ellipse cx="128" cy="164" rx="16" ry="10" fill="url(#blush)"/>
+            <ellipse cx="212" cy="164" rx="16" ry="10" fill="url(#blush)"/>
 
-            <!-- lips -->
+            <!-- شفايف -->
             <g id="mouthG">
-              <path d="M157 194 C162 190 167 189 170 191 C173 189 178 190 183 194 C177 197 163 197 157 194 Z" fill="url(#lip)"/>
-              <path d="M157 195 C163 202 177 202 183 195 C177 200 163 200 157 195 Z" fill="#C07070"/>
-              <path d="M157 194 C164 197 176 197 183 194" fill="none" stroke="#783838" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
-              <ellipse id="mouthOpen" data-part="mouth" cx="170" cy="196" rx="9" ry="0" fill="#5A2828"/>
+              <path d="M155 192 C160 187 166 186 170 188 C174 186 180 187 185 192 C177 195 163 195 155 192 Z" fill="url(#lipTop)"/>
+              <path d="M155 193 C162 202 178 202 185 193 C178 198 162 198 155 193 Z" fill="url(#lipBot)"/>
+              <path d="M155 192 C163 196 177 196 185 192" fill="none" stroke="#6E3232" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+              <ellipse cx="170" cy="196" rx="4.5" ry="2" fill="#E9A9A2" opacity=".35"/>
+              <ellipse id="mouthOpen" data-part="mouth" cx="170" cy="194" rx="9.5" ry="0" fill="#5A2828"/>
             </g>
-            <ellipse cx="170" cy="216" rx="19" ry="7" fill="#FFFFFF" opacity=".06" filter="url(#soft3)"/>
+            <ellipse cx="170" cy="214" rx="18" ry="7" fill="#FFF0DC" opacity=".07" filter="url(#soft4)"/>
+            <path d="M104 120 C104 152 110 180 122 202" fill="none" stroke="#FFE9C9" stroke-width="4" opacity=".28" stroke-linecap="round" filter="url(#soft4)"/>
+            <path d="M214 108 C222 116 226 126 227 138" fill="none" stroke="#7A4A31" stroke-width="5" opacity=".16" stroke-linecap="round" filter="url(#soft4)"/>
           </g>
         </g>
+        <!-- حبيبات خفيفة فوق كل حاجة -->
+        <rect width="340" height="340" fill="#ffffff" filter="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
       </svg>
     `
   }
