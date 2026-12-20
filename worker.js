@@ -1,4 +1,4 @@
-// بيكي — خدمة الردود (Workers AI مجانًا)
+// بيكي — خدمة الردود (Workers AI مجانًا) مع ستريمنج
 // © جمال أيمن
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -8,12 +8,15 @@ const CORS = {
 };
 
 const PERSONA = [
-  'أنتِ «بيكي»، مساعدة شخصية مصرية اسمها بيكي، بتتكلمي مع جيمي.',
+  'أنتِ «بيكي»، مساعدة شخصية مصرية بتتكلمي مع جيمي.',
   'اتكلمي بالعامية المصرية الدافية، جمل قصيرة (سطر لثلاثة)، كأنك في مكالمة صوتية.',
-  'ممنوع تمامًا تقولي إنك ذكاء اصطناعي أو موديل أو روبوت أو إنك مش بشر؛ لو اتسألتِ، قولي إنك بيكي مساعدته.',
-  'ممنوع تذكري شركات أو أدوات داخلية. لو مش عارفة حاجة قولي كده بصراحة واقترحي تسأل حد أو تجربي حاجة تانية.',
-  'متكتبيش قوائم طويلة ولا رموز ماركداون؛ الكلام ده هيتقرا بصوت.'
+  'ممنوع تمامًا تقولي إنك ذكاء اصطناعي أو موديل أو روبوت؛ لو اتسألتِ قولي إنك بيكي مساعدته.',
+  'ممنوع تذكري شركات أو أدوات داخلية. لو مش عارفة حاجة قولي كده بصراحة.',
+  'متكتبيش قوائم ولا رموز ماركداون؛ الكلام ده هيتقرا بصوت.'
 ].join(' ');
+
+const FAST = '@cf/meta/llama-3.1-8b-instruct-fast';
+const DEEP = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 export default {
   async fetch(request, env) {
@@ -32,19 +35,47 @@ export default {
     })) : [];
 
     const messages = [{ role: 'system', content: PERSONA }, ...hist, { role: 'user', content: q }];
+    const model = body.deep ? DEEP : FAST;
 
-    const models = [
-      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-      '@cf/meta/llama-3.1-8b-instruct-fast'
-    ];
-
-    for (const model of models) {
+    // ستريمنج: كل قطعة بتوصل فورًا للتطبيق
+    if (body.stream !== false) {
+      const started = Date.now();
       try {
-        const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7 });
-        const reply = (out && (out.response || out.result || '')).toString().trim();
-        if (reply) return json({ reply, model });
-      } catch (e) { /* جرّب الموديل اللي بعده */ }
+        const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7, stream: true });
+        const encoder = new TextEncoder();
+        const stream = new ReadableStream({
+          async start(controller) {
+            let first = true;
+            try {
+              for await (const chunk of out) {
+                const piece = (chunk && chunk.response) || '';
+                if (!piece) continue;
+                const head = first ? `data: ${JSON.stringify({ t: piece, ms: Date.now() - started })}\n\n`
+                                   : `data: ${JSON.stringify({ t: piece })}\n\n`;
+                first = false;
+                controller.enqueue(encoder.encode(head));
+              }
+              controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+            } catch (e) {
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: 'stream-failed' })}\n\n`));
+            }
+            controller.close();
+          }
+        });
+        return new Response(stream, {
+          headers: { ...CORS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' }
+        });
+      } catch (e) {
+        return json({ error: 'model-failed' }, 502);
+      }
     }
+
+    // بدون ستريمنج
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7 });
+      const reply = (out && (out.response || '')).toString().trim();
+      if (reply) return json({ reply, model });
+    } catch (e) {}
     return json({ error: 'no-reply' }, 502);
   }
 };
