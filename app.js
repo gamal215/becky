@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var BRAIN_URL = '';       /* عنوان الردود — بيتظبط بعد نشر الخدمة */
+  var BRAIN_URL = 'https://becky-ai.becky-assistant.workers.dev/';
   var BRAIN_TOKEN = '';     /* مفتاح قصير بيننا وبين الخدمة */
   var MODEL = 'onnx-community/whisper-tiny';
   var PACK_MB = 43;
