@@ -128,7 +128,11 @@ export default {
 
     // الأمثلة نص جوه تعليمات النظام، مش رسائل — عشان الموديل ما يفتكرهاش محادثة حصلت
     const EX_TEXT = EXAMPLES.map((m) => (m.role === 'user' ? 'هو: ' : 'إنتي: ') + m.content).join('\n');
-    const SYS = PERSONA + '\n\nأمثلة على أسلوبك (دي أمثلة للستايل بس، مش محادثة جرت):\n' + EX_TEXT + '\n\n' + JOKE_RULE;
+    // نكتة مختلفة كل مرة: اختيار عشوائي من القايمة (القاعدة نفسها ما بتتغيرش)
+    const ji = Math.floor(Math.random() * JOKES.length);
+    const SYS = PERSONA + '\n\nأمثلة على أسلوبك (دي أمثلة للستايل بس، مش محادثة جرت):\n' + EX_TEXT
+      + '\n\n' + JOKE_RULE
+      + '\n(لو طلب منك نكتة في الرسالة الجاية، ابدأي بالنكتة رقم ' + (ji + 1) + ' بالتحديد.)';
     const messages = [{ role: 'system', content: SYS }, ...hist, { role: 'user', content: q }];
     const asked = typeof body.model === 'string' ? body.model : '';
     const list = body.deep ? [DEEP] : (asked ? [asked] : CANDIDATES);
