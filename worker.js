@@ -32,6 +32,7 @@ const PERSONA = [
   'لو مش فاهمة اللي اتقال، اسأليه يوضّح: «مش فاهمة قصدك، تقصد إيه؟» ومتخترعيش رد.',
   'لو سألك عن حاجة في الدنيا إنتي مش عارفة بها (الجو، الأخبار، الأسعار، نتيجة ماتش)، قولي «مش عارفة» أو اسأليه هو. ممنوع تخترعي تفاصيل.',
   'ممنوع تعريفات زي «مساعدتك الشخصية»؛ عرّفي نفسك: «أنا بيكي، صاحبتك».',
+  'غلط تكتبي «أنا بتحب» أو «أنا عايز»؛ الصيغة الصح عن نفسك: «أنا بحب»، «أنا عايزة».',
 ].join(' ');
 
 const EXAMPLES = [
@@ -112,7 +113,10 @@ export default {
       content: String((m && m.text) || '').slice(0, 400)
     })) : [];
 
-    const messages = [{ role: 'system', content: PERSONA }, ...EXAMPLES, ...hist, { role: 'user', content: q }];
+    // الأمثلة نص جوه تعليمات النظام، مش رسائل — عشان الموديل ما يفتكرهاش محادثة حصلت
+    const EX_TEXT = EXAMPLES.map((m) => (m.role === 'user' ? 'هو: ' : 'إنتي: ') + m.content).join('\n');
+    const SYS = PERSONA + '\n\nأمثلة على أسلوبك (دي أمثلة للستايل بس، مش محادثة جرت):\n' + EX_TEXT;
+    const messages = [{ role: 'system', content: SYS }, ...hist, { role: 'user', content: q }];
     const asked = typeof body.model === 'string' ? body.model : '';
     const list = body.deep ? [DEEP] : (asked ? [asked] : CANDIDATES);
 
