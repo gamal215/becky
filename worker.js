@@ -36,7 +36,12 @@ const EXAMPLES = [
   { role: 'assistant', content: 'بصراحة سمعت عنه كلام حلو، بس محتاجة أعرف إنت بتحب النوع ده ولا لأ.' }
 ];
 
-const FAST = '@cf/meta/llama-3.1-8b-instruct-fast';
+const CANDIDATES = [
+  '@cf/meta/llama-4-scout-17b-16e-instruct',
+  '@cf/google/gemma-3-12b-it',
+  '@cf/qwen/qwen2.5-7b-instruct',
+  '@cf/meta/llama-3.1-8b-instruct-fast'
+];
 const DEEP = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 export default {
@@ -56,13 +61,14 @@ export default {
     })) : [];
 
     const messages = [{ role: 'system', content: PERSONA }, ...EXAMPLES, ...hist, { role: 'user', content: q }];
-    const model = body.deep ? DEEP : FAST;
+    const asked = typeof body.model === 'string' ? body.model : '';
+    const list = body.deep ? [DEEP] : (asked ? [asked] : CANDIDATES);
 
     // ستريمنج: كل قطعة بتوصل فورًا للتطبيق
     if (body.stream === true) {
       const started = Date.now();
       try {
-        const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7, stream: true });
+        const out = await env.AI.run(list[0], { messages, max_tokens: 320, temperature: 0.7, stream: true });
         const encoder = new TextEncoder();
         const stream = new ReadableStream({
           async start(controller) {
@@ -91,13 +97,19 @@ export default {
       }
     }
 
-    // بدون ستريمنج
-    try {
-      const out = await env.AI.run(model, { messages, max_tokens: 320, temperature: 0.7 });
-      const reply = (out && (out.response || '')).toString().trim();
-      if (reply) return json({ reply, model });
-    } catch (e) {}
-    return json({ error: 'no-reply' }, 502);
+    // بدون ستريمنج: جرّب الموديلات بالترتيب
+    const tried = [];
+    for (const m of list) {
+      try {
+        const out = await env.AI.run(m, { messages, max_tokens: 260, temperature: 0.75 });
+        const reply = (out && (out.response || '')).toString().trim();
+        if (reply) return json({ reply, model: m });
+        tried.push(m + ':empty');
+      } catch (e) {
+        tried.push(m + ':fail');
+      }
+    }
+    return json({ error: 'no-reply', tried }, 502);
   }
 };
 
